@@ -172,7 +172,9 @@ def compute_frechet_distance(real_feats: np.ndarray, gen_feats: np.ndarray, eps:
     sigma2 = np.cov(gen_feats, rowvar=False) + np.eye(gen_feats.shape[1]) * eps
 
     diff = mu1 - mu2
-    covmean, _ = scipy.linalg.sqrtm(sigma1 @ sigma2, disp=False)
+    covmean = scipy.linalg.sqrtm(sigma1 @ sigma2)
+    if isinstance(covmean, tuple):
+        covmean = covmean[0]
     if np.iscomplexobj(covmean):
         covmean = covmean.real
     ffd = float(diff @ diff + np.trace(sigma1 + sigma2 - 2.0 * covmean))
