@@ -2,7 +2,7 @@
 
 **Équipe :** _[Noms et prénoms des membres]_  
 **Date :** _[Date de rendu]_  
-**Dépôt GitHub :** _[URL du dépôt]_
+**Dépôt GitHub :** https://github.com/NIZM670/projet4-diffusion
 
 ---
 
