@@ -7,7 +7,7 @@
 - **Licence** : MIT (code)
 
 ## 2. Architecture
-- **Backbone** : U-Net compact 3 niveaux (`base_channels=64`, `channel_mults=(1, 2, 2)`, ~1,8 M de paramètres pour la configuration complète ; ~1,0 M pour la baseline).
+- **Backbone** : U-Net compact 3 niveaux (`base_channels=64`, `channel_mults=(1, 2, 2)`, **3,43 M** de paramètres pour la configuration complète ; **1,90 M** pour la baseline `base_channels=48`).
 - **Conditionnement** : Encodage sinusoïdal du pas de temps $t$ + embedding de classe $y$ (avec jeton nul $\varnothing$ pour CFG) injectés par modulation FiLM (`scale` & `shift`) dans chaque bloc résiduel.
 - **Attention** : Auto-attention multi-têtes légère uniquement au goulot d'étranglement ($7 \times 7$ pour Fashion-MNIST, $8 \times 8$ pour CIFAR-10).
 - **Stabilisation** : Moyenne mobile exponentielle des poids (EMA, `decay=0.999`) et précision mixte FP16 (AMP).
@@ -31,6 +31,6 @@ Les performances sont mesurées selon trois axes complémentaires via `src/evalu
   - Perte de diversité visuelle lorsque l'échelle de guidance $w$ dépasse ~4–5.
   - Confusions possibles entre catégories proches de Fashion-MNIST (`Pull`, `Manteau`, `Chemise`).
 
-## 6. Empreinte matérielle
-- **VRAM GPU requise** : < 1 Go en entraînement FP16 (batch size 128) sur GPU T4 (Colab / Kaggle).
-- **Temps d'entraînement** : ~3 min (baseline 4 classes) à ~10–12 min (Fashion-MNIST complet, 35 époques sur T4).
+## 6. Empreinte matérielle (mesurée sur Google Colab — Tesla T4)
+- **VRAM GPU requise** : **1006,3 Mo** (baseline) et **1354,8 Mo** (modèle complet, batch size 128, FP16) sur Tesla T4 (15 Go).
+- **Temps d'entraînement** : **3,2 min** (baseline 4 classes, 15 époques) et **26,8 min** (Fashion-MNIST complet, 30 époques).

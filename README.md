@@ -95,17 +95,25 @@ python demo/app.py --checkpoint checkpoints/fashion_mnist_full/best.pt
 
 ---
 
-## Résultats principaux (à compléter après exécution sur GPU)
+## Résultats principaux (mesurés sur Google Colab — Tesla T4, PyTorch 2.14, AMP FP16)
 
-Exécutez le notebook `04_evaluation_vitesse_qualite_diversite.ipynb` (ou `python -m src.evaluate`) puis reportez les valeurs exactes issues de `results/tables/benchmark_fashion_mnist_full.csv` :
+- **Baseline (4 classes, 16 000 images, 15 époques, 1,90 M params)** : `best_loss = 0.05635`, durée `191.3 s` (~3,2 min), pic VRAM `1006.3 Mo`.
+- **Modèle complet (10 classes, 60 000 images, 30 époques, 3,43 M params)** : `best_loss = 0.06367`, durée `1610.4 s` (~26,8 min), pic VRAM `1354.8 Mo`.
+- **Classifieur CNN d'évaluation** : précision `86.93 %` sur le jeu de test réel Fashion-MNIST (`640` images générées évaluées par configuration, source : [`results/tables/benchmark_fashion_mnist_full.csv`](results/tables/benchmark_fashion_mnist_full.csv)).
 
-| Méthode | Étapes | Guidance ($w$) | Temps / image (ms) | Accélération | FFD (↓) | Fidélité classe (↑) | Diversité features (↑) |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| **DDPM** (référence) | 1000 | 2.0 | _à remplir_ | ×1.0 | _à remplir_ | _à remplir_ | _à remplir_ |
-| **DDIM** ($\eta=0$) | 100 | 2.0 | _à remplir_ | ~×10 | _à remplir_ | _à remplir_ | _à remplir_ |
-| **DDIM** ($\eta=0$) | 50 | 2.0 | _à remplir_ | ~×20 | _à remplir_ | _à remplir_ | _à remplir_ |
-| **DDIM** ($\eta=0$) | 20 | 2.0 | _à remplir_ | ~×50 | _à remplir_ | _à remplir_ | _à remplir_ |
-| **DDIM** ($\eta=0$) | 10 | 2.0 | _à remplir_ | ~×100 | _à remplir_ | _à remplir_ | _à remplir_ |
+| Méthode | Étapes | $\eta$ | Guidance ($w$) | ms / image | Accélération | FFD (↓) | Fidélité classe (↑) | Classifier IS (↑) | Diversité features (↑) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| **DDPM** (référence) | 1000 | 1.0 | 2.0 | 930.82 | ×1.0 | 2.559 | 97.66 % | 8.794 | 4.722 |
+| **DDIM** (meilleur FFD) | 50 | 0.0 | 1.0 | 24.43 | **×38.1** | **1.600** | 82.34 % | 7.015 | 5.912 |
+| **DDIM** (ultra-rapide) | 10 | 0.0 | 2.0 | 9.44 | **×98.6** | 3.813 | 93.28 % | 8.012 | 5.084 |
+| **DDIM stochastique** | 20 | 0.5 | 2.0 | 19.05 | **×48.9** | 4.881 | 86.56 % | 7.327 | **6.143** |
+| **DDIM** | 20 | 0.0 | 2.0 | 18.95 | ×49.1 | 8.358 | 79.22 % | 6.367 | 6.395 |
+| **DDIM** (inconditionnel) | 50 | 0.0 | 0.0 | 24.36 | ×38.2 | 6.759 | 9.53 % | 5.296 | 11.262 |
+| **DDIM** | 50 | 0.0 | 2.0 | 47.43 | ×19.6 | 32.317 | 51.88 % | 3.711 | 6.439 |
+
+![Compromis vitesse, qualité et diversité](results/figures/tradeoff_speed_quality_diversity_fashion_mnist_full.png)
+
+![Grille d'exemples générés](results/samples/final_grid_fashion_mnist_full.png)
 
 ---
 

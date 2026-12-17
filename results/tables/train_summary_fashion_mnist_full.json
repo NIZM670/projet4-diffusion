@@ -1,0 +1,7 @@
+{
+  "name": "fashion_mnist_full",
+  "params": 3425793,
+  "best_loss": 0.06367,
+  "total_sec": 1610.4,
+  "peak_vram_mb": 1354.8
+}

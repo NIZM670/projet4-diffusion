@@ -1,0 +1,7 @@
+{
+  "name": "baseline_fashion_subset",
+  "params": 1898929,
+  "best_loss": 0.05635,
+  "total_sec": 191.3,
+  "peak_vram_mb": 1006.3
+}
