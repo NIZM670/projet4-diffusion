@@ -1,7 +1,7 @@
 # Rapport final — Projet 4 : Comprendre et accélérer la diffusion
 
-**Équipe :** _[Noms et prénoms des membres]_  
-**Date :** _[Date de rendu]_  
+**Auteur / Équipe :** Lamssalem Med Nizar  
+**Date :** 17 décembre 2026  
 **Dépôt GitHub :** https://github.com/NIZM670/projet4-diffusion
 
 ---
