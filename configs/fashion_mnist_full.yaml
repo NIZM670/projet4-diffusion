@@ -1,0 +1,56 @@
+# Configuration complète : Fashion-MNIST (60 000 images, 10 classes, 28x28)
+# U-Net compact + schedule cosinus + Classifier-Free Guidance (CFG) + EMA.
+
+experiment_name: "fashion_mnist_full"
+seed: 42
+
+data:
+  dataset: "fashion_mnist"
+  data_dir: "data/raw"
+  image_size: 28
+  in_channels: 1
+  selected_classes: null  # null = toutes les 10 classes
+  max_train_samples: null # null = 60 000 images
+  max_test_samples: null  # null = 10 000 images
+  batch_size: 128
+  num_workers: 2
+
+model:
+  base_channels: 64
+  channel_mults: [1, 2, 2]
+  time_emb_dim: 192
+  dropout: 0.1
+  use_attention_bottleneck: true
+
+diffusion:
+  timesteps: 1000
+  schedule: "cosine"
+  beta_start: 0.0001
+  beta_end: 0.02
+  cfg_dropout_prob: 0.1
+
+training:
+  epochs: 35
+  lr: 0.0002
+  weight_decay: 0.0001
+  grad_clip: 1.0
+  use_amp: true
+  ema_decay: 0.999
+  log_every_epochs: 1
+  sample_every_epochs: 5
+  checkpoint_dir: "checkpoints/fashion_mnist_full"
+  results_dir: "results"
+
+evaluation:
+  methods:
+    - name: "ddpm"
+      steps: [1000]
+    - name: "ddim"
+      steps: [10, 20, 50, 100, 200]
+      eta: 0.0
+    - name: "ddim_stochastic"
+      steps: [20, 50]
+      eta: 0.5
+  guidance_scales: [0.0, 1.0, 2.0, 3.0, 5.0]
+  samples_per_class: 100
+  eval_batch_size: 128

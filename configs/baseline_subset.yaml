@@ -1,0 +1,54 @@
+# Configuration Baseline : démarrage rapide sur un sous-ensemble de Fashion-MNIST
+# Recommandation du sujet : 10 000 à 20 000 images et 3 à 5 classes avant de passer au jeu complet.
+
+experiment_name: "baseline_fashion_subset"
+seed: 42
+
+data:
+  dataset: "fashion_mnist"
+  data_dir: "data/raw"
+  image_size: 28
+  in_channels: 1
+  # 4 classes visuellement distinctes : T-shirt/top (0), Trouser (1), Sneaker (7), Bag (8)
+  selected_classes: [0, 1, 7, 8]
+  max_train_samples: 16000
+  max_test_samples: 4000
+  batch_size: 128
+  num_workers: 2
+
+model:
+  base_channels: 48
+  channel_mults: [1, 2, 2]
+  time_emb_dim: 128
+  dropout: 0.1
+  use_attention_bottleneck: true
+
+diffusion:
+  timesteps: 500
+  schedule: "linear"
+  beta_start: 0.0001
+  beta_end: 0.02
+  cfg_dropout_prob: 0.1
+
+training:
+  epochs: 20
+  lr: 0.0003
+  weight_decay: 0.0001
+  grad_clip: 1.0
+  use_amp: true
+  ema_decay: 0.995
+  log_every_epochs: 1
+  sample_every_epochs: 5
+  checkpoint_dir: "checkpoints/baseline_fashion_subset"
+  results_dir: "results"
+
+evaluation:
+  methods:
+    - name: "ddpm"
+      steps: [500]
+    - name: "ddim"
+      steps: [10, 20, 50, 100]
+      eta: 0.0
+  guidance_scales: [0.0, 1.5, 3.0]
+  samples_per_class: 64
+  eval_batch_size: 128

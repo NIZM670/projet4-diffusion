@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Données lourdes (ne jamais commiter dans Git)
+data/raw/
+data/FashionMNIST/
+data/cifar-10-batches-py/
+data/*.tar.gz
+data/*.gz
+data/*.bin
+*.csv.gz
+*.parquet
+
+# Poids de modèles et checkpoints (fichiers volumineux)
+checkpoints/
+weights/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.onnx
+*.h5
+
+# Logs et caches d'exécution
+logs/
+runs/
+wandb/
+.ipynb_checkpoints/
+.pytest_cache/
+.DS_Store
+Thumbs.db
