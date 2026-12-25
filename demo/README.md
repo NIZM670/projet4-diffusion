@@ -1,6 +1,9 @@
-# Démo interactive (`demo/`)
+# Démo interactive et courte vidéo (`demo/`)
 
-Ce dossier contient l'application de démonstration (`app.py`) et accueille la courte vidéo de démonstration du projet.
+Ce dossier contient :
+- **[`demo_video.mp4`](demo_video.mp4)** : courte vidéo explicative HD 720p (41 s, silencieuse, avec bandeaux en français) présentant le simulateur en action (DDIM optimal, DDIM ultra-rapide, *Static Clipping*, Duel DDPM vs DDIM et benchmark Tesla T4).
+- **[`simulator.html`](simulator.html)** : interface interactive autonome ouvrable directement dans Chrome / Edge (sans PyTorch ni GPU) reposant sur les 50 images $28 \times 28$ extraites du modèle entraîné sur Tesla T4.
+- **[`app.py`](app.py)** : application Gradio connectée directement au checkpoint PyTorch (`.pt`).
 
 ## Lancement sur Google Colab / Kaggle
 

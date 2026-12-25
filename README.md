@@ -34,15 +34,19 @@ projet4-diffusion/
 │   ├── 03_modele_cfg_unet.ipynb
 │   ├── 04_evaluation_vitesse_qualite_diversite.ipynb
 │   └── 05_demo_interactive.ipynb
-├── demo/                      # Application interactive Gradio et guide vidéo
+├── demo/                      # Application Gradio, simulateur web autonome et vidéo explicative
 │   ├── app.py
+│   ├── simulator.html         # Interface interactive autonome (sans PyTorch, 50 images U-Net T4)
+│   ├── demo_video.mp4         # Courte vidéo explicative HD 720p (41 s)
 │   └── README.md
 ├── results/                   # Figures, tableaux CSV et grilles générées (légers)
 │   ├── figures/
 │   ├── tables/
 │   └── samples/
-├── report/                    # Rapport final structuré
-│   └── rapport_final.md
+├── report/                    # Rapport final et présentation de soutenance (EMSI — 5IASD2)
+│   ├── rapport_final.pdf      # Rapport final complet (12 pages, LaTeX)
+│   ├── presentation_soutenance.pdf  # Présentation de soutenance (13 slides)
+│   └── rapport_final.md       # Version Markdown structurée
 ├── docs/                      # Licences, fiche du modèle, réflexion éthique et workflow GitHub
 │   ├── MODEL_CARD.md
 │   ├── ETHICS.md
